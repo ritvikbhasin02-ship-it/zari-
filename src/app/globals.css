@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+/* Brand palette only. Tailwind's default colour scale (which includes
+   orange/amber) is removed so it cannot be used by accident. */
+@theme {
+  --color-*: initial;
+  --color-ivory: #f6f1e7;
+  --color-bottle: #1e3a32;
+  --color-ink: #17201c;
+  --color-brass: #9a7f45;
+  --color-stone: #d9d2c3;
+
+  --font-display: "Cormorant Garamond", "Cormorant", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --ivory: #f6f1e7;
+  --bottle: #1e3a32;
+  --ink: #17201c;
+  --brass: #9a7f45;
+  --stone: #d9d2c3;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+/* Visible focus on light and dark surfaces */
+:focus-visible {
+  outline: 3px solid var(--bottle);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.on-dark :focus-visible {
+  outline-color: var(--ivory);
+}
+
+::selection {
+  background: var(--bottle);
+  color: var(--ivory);
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.6rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid var(--bottle);
+  transition: background-color 0.2s, color 0.2s;
+  cursor: pointer;
+}
+.btn-solid {
+  background: var(--bottle);
+  color: var(--ivory);
+}
+.btn-solid:hover {
+  background: var(--ink);
+}
+.btn-line {
+  background: transparent;
+  color: var(--bottle);
+}
+.btn-line:hover {
+  background: var(--bottle);
+  color: var(--ivory);
+}
+.on-dark .btn-solid {
+  background: var(--ivory);
+  color: var(--bottle);
+  border-color: var(--ivory);
+}
+.on-dark .btn-solid:hover {
+  background: var(--stone);
+}
+.on-dark .btn-line {
+  color: var(--ivory);
+  border-color: var(--ivory);
+}
+.on-dark .btn-line:hover {
+  background: var(--ivory);
+  color: var(--bottle);
+}
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.prose-hansa p {
+  margin-bottom: 1.25rem;
+  max-width: 62ch;
+}
+.prose-hansa h2 {
+  font-size: 1.75rem;
+  margin: 2rem 0 0.75rem;
+}
+
+.field {
+  width: 100%;
+  background: var(--ivory);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+}
+.field::placeholder {
+  color: var(--ink);
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
