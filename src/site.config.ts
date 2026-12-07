@@ -20,11 +20,12 @@ export const siteConfig = {
   url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
   mode,
   palette: {
-    ivory: "#F6F1E7",
-    bottleGreen: "#1E3A32",
-    ink: "#17201C",
-    brass: "#9A7F45",
-    stone: "#D9D2C3",
+    paper: "#F7F7F6",
+    white: "#FFFFFF",
+    ink: "#14181A",
+    green: "#154734",
+    greige: "#D9D6CE",
+    clay: "#B06A4F",
   },
   flags: {
     isPreview: mode === "preview",
@@ -51,7 +52,12 @@ export const siteConfig = {
     { href: "/story", label: "Our Story" },
     { href: "/craft", label: "Craft" },
     { href: "/journal", label: "Journal" },
-    { href: "/contact", label: "Contact" },
+  ],
+  // TODO_REAL_DATA: add real profile URLs; items without an href render as plain labels.
+  socials: [
+    { name: "Instagram", href: "" },
+    { name: "Pinterest", href: "" },
+    { name: "YouTube", href: "" },
   ],
 } as const;
 

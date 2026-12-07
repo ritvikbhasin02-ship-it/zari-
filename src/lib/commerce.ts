@@ -1,5 +1,5 @@
 import { collections, type Collection } from "@/data/collections";
-import { products, type Product } from "@/data/products";
+import { products, type FullProduct as Product } from "@/data/products";
 
 /**
  * Commerce data layer. Reads local data today.
@@ -27,10 +27,10 @@ export async function getProductsByCollection(collectionSlug: string): Promise<P
   return products.filter((p) => p.collection === collectionSlug);
 }
 
-export async function getRelatedProducts(slug: string, limit = 3): Promise<Product[]> {
+export async function getRelatedProducts(slug: string, limit = 4): Promise<Product[]> {
   const current = products.find((p) => p.slug === slug);
   if (!current) return [];
-  return products
-    .filter((p) => p.slug !== slug && p.collection === current.collection)
-    .slice(0, limit);
+  const same = products.filter((p) => p.slug !== slug && p.collection === current.collection);
+  const others = products.filter((p) => p.slug !== slug && p.collection !== current.collection);
+  return [...same, ...others].slice(0, limit);
 }

@@ -9,10 +9,12 @@ export function SubscribeForm({
   source,
   product,
   buttonLabel = "Request early access",
+  tone = "light",
 }: {
   source: string;
   product?: string;
   buttonLabel?: string;
+  tone?: "light" | "dark";
 }) {
   const id = useId();
   const [status, setStatus] = useState<Status>("idle");
@@ -50,7 +52,7 @@ export function SubscribeForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="w-full max-w-xl" noValidate={false}>
+    <form onSubmit={onSubmit} className={`w-full max-w-xl ${tone === "dark" ? "on-dark text-white" : ""}`} noValidate={false}>
       <label htmlFor={`${id}-email`} className="block text-sm font-semibold">
         Email address
       </label>
@@ -76,7 +78,7 @@ export function SubscribeForm({
         </label>
       </div>
       <div className="mt-3 flex items-start gap-3">
-        <input id={`${id}-consent`} name="consent" type="checkbox" required className="mt-1.5 h-4 w-4 accent-bottle" />
+        <input id={`${id}-consent`} name="consent" type="checkbox" required className="mt-1.5 h-4 w-4 accent-green" />
         {/* TODO_REAL_DATA: consent wording needs legal review. */}
         <label htmlFor={`${id}-consent`} className="text-sm">
           {subscribeConsent}

@@ -2,9 +2,9 @@ import type { PatternKind } from "@/data/collections";
 
 /** Decorative pattern fills drawn with inline SVG, palette colours only. */
 export function PatternDefs({ id, kind }: { id: string; kind: PatternKind }) {
-  const g = "#1E3A32";
-  const b = "#9A7F45";
-  const s = "#D9D2C3";
+  const g = "#154734";
+  const b = "#B06A4F";
+  const s = "#D9D6CE";
   switch (kind) {
     case "weave":
       return (
@@ -97,47 +97,12 @@ export function Swatch({
   );
 }
 
-/** TODO_REAL_DATA: optional final hero artwork or photograph (this SVG is a stand-in). */
-/** Hero artwork: warp threads and a single brass line. Decorative. */
-export function HeroArt() {
-  const lines = Array.from({ length: 24 }, (_, i) => 20 + i * 16);
-  return (
-    <svg
-      aria-hidden="true"
-      focusable="false"
-      viewBox="0 0 400 500"
-      className="h-full w-full"
-      preserveAspectRatio="xMidYMid slice"
-    >
-      <rect width="400" height="500" fill="#1E3A32" />
-      {lines.map((x) => (
-        <line key={x} x1={x} y1="0" x2={x} y2="500" stroke="#D9D2C3" strokeOpacity="0.18" />
-      ))}
-      <path
-        d="M80 470C80 330 190 330 190 220C190 140 140 110 190 80C230 56 290 80 270 130"
-        fill="none"
-        stroke="#9A7F45"
-        strokeWidth="3"
-        strokeLinecap="round"
-      />
-      <circle cx="274" cy="116" r="5" fill="#F6F1E7" />
-      <path
-        d="M70 480C150 420 250 420 340 480"
-        fill="none"
-        stroke="#F6F1E7"
-        strokeWidth="1.5"
-        strokeOpacity="0.7"
-      />
-    </svg>
-  );
-}
-
-/** Small brass divider mark. */
+/** Small clay divider mark. */
 export function Rule({ className = "" }: { className?: string }) {
   return (
     <svg aria-hidden="true" focusable="false" width="56" height="8" viewBox="0 0 56 8" className={className}>
-      <path d="M0 4H56" stroke="#9A7F45" strokeWidth="1.5" />
-      <path d="M28 0L32 4L28 8L24 4Z" fill="#9A7F45" />
+      <path d="M0 4H56" stroke="#B06A4F" strokeWidth="1.5" />
+      <path d="M28 0L32 4L28 8L24 4Z" fill="#B06A4F" />
     </svg>
   );
 }

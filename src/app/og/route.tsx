@@ -12,17 +12,17 @@ export async function GET(request: Request) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#1E3A32",
-          color: "#F6F1E7",
+          background: "#154734",
+          color: "#F7F7F6",
           padding: 80,
           fontFamily: "serif",
         }}
       >
-        <div style={{ display: "flex", fontSize: 44, letterSpacing: 8, color: "#D9D2C3" }}>HANSA</div>
+        <div style={{ display: "flex", fontSize: 44, letterSpacing: 8, color: "#D9D6CE" }}>ZARI</div>
         <div style={{ display: "flex", fontSize: 84, lineHeight: 1.1 }}>{title}</div>
         <div style={{ display: "flex", alignItems: "center" }}>
-          <div style={{ width: 120, height: 3, background: "#9A7F45" }} />
-          <div style={{ marginLeft: 24, fontSize: 28, color: "#D9D2C3" }}>Heritage clothing, made to last</div>
+          <div style={{ width: 120, height: 3, background: "#B06A4F" }} />
+          <div style={{ marginLeft: 24, fontSize: 28, color: "#D9D6CE" }}>Heritage clothing, made to last</div>
         </div>
       </div>
     ),

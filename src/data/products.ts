@@ -15,11 +15,19 @@ export type Product = {
   care: string;
 };
 
-const care = "Gentle cold wash, dry flat.";
+export type FullProduct = Product & {
+  image: string; // /images/product-<slug>.jpg
+  extraImages: string[]; // optional detail views
+  seoTitle: string; // without the "| Zari" suffix
+  description: string;
+  oneSize: boolean;
+};
+
+const care = "Gentle cold wash, dry flat, out of direct sun.";
 
 // TODO_REAL_DATA: all 12 products are SAMPLE pieces. Replace names, copy,
 // prices, fabrics, fit notes and imagery with the real range.
-export const products: Product[] = [
+const base: Product[] = [
   {
     slug: "khadi-cotton-overshirt",
     name: "Khadi Cotton Overshirt",
@@ -167,3 +175,82 @@ export const products: Product[] = [
 ];
 
 export const partOfSmallRun = "Part of a small run.";
+
+const extras: Record<string, { seoTitle: string; description: string }> = {
+  "khadi-cotton-overshirt": {
+    seoTitle: "Khadi Cotton Overshirt, Handspun and Handwoven",
+    description:
+      "A soft, structured overshirt in handspun, handwoven khadi. It layers over a tee in spring, under a coat in winter, and softens with every wash until it feels like yours.",
+  },
+  "tussar-silk-shift-dress": {
+    seoTitle: "Tussar Silk Shift Dress, Handloom Silk",
+    description:
+      "A straight, easy shift dress in handloom tussar silk with a quiet, matte sheen. It skims the body, falls just below the knee and takes you from a dinner to a celebration without effort.",
+  },
+  "linen-wide-leg-trouser": {
+    seoTitle: "Linen Wide-Leg Trousers, Stone-Washed",
+    description:
+      "High-waisted, wide-legged trousers in stone-washed natural linen. Cool in warm weather, drapey, and happy to hold a crease or wear a few honest ones.",
+  },
+  "merino-wrap-coat": {
+    seoTitle: "Merino Wrap Coat, Hand-Finished Winter Coat",
+    description:
+      "A generous wrap coat in merino wool with hand-finished seams and bound edges. Mid-calf, with room for knitwear, and designed to anchor your winter wardrobe for years.",
+  },
+  "handloom-cotton-shirt": {
+    seoTitle: "Handloom Cotton Shirt, Hand-Woven Texture",
+    description:
+      "A regular-fit everyday shirt in handloom cotton, with a soft collar and the slightly uneven, living surface that machine cloth never quite achieves.",
+  },
+  "silk-cotton-kurta-shirt": {
+    seoTitle: "Silk-Cotton Kurta Shirt, Handloom Blend",
+    description:
+      "A heritage kurta cut with a modern collar, in a handloom silk-cotton blend. Slightly longer, with side vents, and easy to wear over trousers or alone.",
+  },
+  "ikat-weave-scarf": {
+    seoTitle: "Ikat Weave Scarf, Hand-Dyed and Handwoven",
+    description:
+      "A double-sided scarf in cotton-silk ikat, resist-dyed and handwoven. Long enough to wrap twice or drape loose, with the soft-edged pattern only ikat produces.",
+  },
+  "pashmina-stole": {
+    seoTitle: "Pashmina Stole, Fine Handwoven Winter Wrap",
+    description:
+      "A fine handwoven pashmina stole, generous enough to wear as a shawl. It is warm without weight, and folds down to almost nothing in a bag.",
+  },
+  "block-print-cotton-dress": {
+    seoTitle: "Block-Print Cotton Dress, Natural Dyes",
+    description:
+      "An easy A-line cotton dress, hand block-printed with natural dyes. The relaxed waist and soft cloth make it an effortless everyday dress.",
+  },
+  "chanderi-dupatta": {
+    seoTitle: "Chanderi Dupatta, Sheer Handloom Weave",
+    description:
+      "A sheer, lightweight dupatta in handloom chanderi, about two metres long. Drape it over a dress, a kurta or a plain shirt to add a soft, luminous finish.",
+  },
+  "quilted-cotton-jacket": {
+    seoTitle: "Quilted Cotton Jacket, Hand-Quilted",
+    description:
+      "A lightly padded, hand-quilted cotton jacket with a boxy cut. A warm in-between layer for cold mornings that sits well over knitwear or alone.",
+  },
+  "bandhani-silk-scarf": {
+    seoTitle: "Bandhani Silk Scarf, Hand Tie-Dyed",
+    description:
+      "A light silk scarf in hand tie-dyed bandhani. Every dot is tied by hand, so no two scarves are alike, and it is light enough to wear all year.",
+  },
+};
+
+export const products: FullProduct[] = base.map((p) => ({
+  ...p,
+  ...extras[p.slug],
+  image: `/images/product-${p.slug}.jpg`,
+  extraImages: [`/images/product-${p.slug}-2.jpg`, `/images/product-${p.slug}-3.jpg`],
+  oneSize: p.fit.startsWith("One size"),
+}));
+
+export const sizeOptions = ["XS", "S", "M", "L", "XL"];
+
+/** Meta description for a product page, clamped to 160 characters. */
+export function productMetaDescription(p: FullProduct): string {
+  const text = `${p.name}: ${p.blurb} ${p.fabric}, ${p.technique.toLowerCase()}. Made in India in a small run.`;
+  return text.length <= 160 ? text : `${text.slice(0, 157).replace(/\s+\S*$/, "")}...`;
+}

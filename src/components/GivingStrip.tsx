@@ -1,12 +1,17 @@
 import { siteConfig, givingPledge } from "@/site.config";
+import { Rule } from "./Art";
 
 export function GivingStrip() {
   return (
-    <section aria-label="Giving" className="on-dark bg-bottle text-ivory">
-      <div className="mx-auto flex max-w-6xl flex-col items-start gap-3 px-5 py-10 md:flex-row md:items-center md:justify-between">
-        <p className="max-w-2xl font-display text-2xl md:text-3xl">{givingPledge}</p>
+    <section aria-label="Giving" className="on-dark bg-green text-white">
+      <div className="wrap grid items-center gap-8 py-16 md:grid-cols-[1fr_auto] md:py-20">
+        <div>
+          <p className="eyebrow text-greige">Giving</p>
+          <p className="mt-5 max-w-3xl font-display text-3xl leading-tight md:text-5xl">{givingPledge}</p>
+          <Rule className="mt-7" />
+        </div>
         {siteConfig.trustUrl && (
-          <a href={siteConfig.trustUrl} rel="noopener" className="btn btn-line">
+          <a href={siteConfig.trustUrl} rel="noopener" className="btn btn-line justify-self-start md:justify-self-end">
             About {siteConfig.trustName}
           </a>
         )}

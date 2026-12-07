@@ -5,6 +5,11 @@ export type JournalPost = {
   date: string; // ISO
   readingMinutes: number;
   body: string[];
+  cover: string; // /images/... path
+  coverAlt: string;
+  pullQuote: string;
+  /** Product slugs to feature at the end of the article */
+  related: string[];
 };
 
 // TODO_REAL_DATA: journal posts are draft copy. Confirm publish dates, author
@@ -12,6 +17,10 @@ export type JournalPost = {
 export const journalPosts: JournalPost[] = [
   {
     slug: "why-we-make-fewer-things",
+    cover: "/images/journal-1.jpg",
+    coverAlt: "A rail of handloom garments in a small atelier",
+    pullQuote: "Clothes get better when you are allowed to live in them.",
+    related: ["khadi-cotton-overshirt", "handloom-cotton-shirt", "linen-wide-leg-trouser"],
     title: "Why we make fewer things",
     excerpt: "A small range is not a limit. It is the only way we know to do this properly.",
     date: "2026-11-20",
@@ -26,6 +35,10 @@ export const journalPosts: JournalPost[] = [
   },
   {
     slug: "a-short-guide-to-natural-fabrics",
+    cover: "/images/journal-2.jpg",
+    coverAlt: "Swatches of cotton, linen, silk and wool laid side by side",
+    pullQuote: "Natural cloth is forgiving when treated kindly, and a little attention goes a long way.",
+    related: ["tussar-silk-shift-dress", "merino-wrap-coat", "pashmina-stole"],
     title: "A short guide to natural fabrics",
     excerpt: "Cotton, linen, silk and wool: what each does best, and how to look after it.",
     date: "2026-11-27",
