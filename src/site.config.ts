@@ -17,7 +17,7 @@ export const siteConfig = {
   description:
     "Zari is a heritage clothing house for a modern wardrobe: a small number of well-made pieces in natural fabrics, made in India by people who know the craft.",
   // Canonical base URL. Set NEXT_PUBLIC_SITE_URL in production.
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || (process.env.NODE_ENV === "production" ? "https://zari-tau.vercel.app" : "http://localhost:3000")).replace(/\/$/, ""),
   mode,
   palette: {
     paper: "#F7F7F6",
@@ -40,7 +40,7 @@ export const siteConfig = {
   },
   // TODO_REAL_DATA: real contact email address (set NEXT_PUBLIC_CONTACT_EMAIL).
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@example.com",
-  trustUrl: process.env.NEXT_PUBLIC_TRUST_URL || "",
+  trustUrl: process.env.NEXT_PUBLIC_TRUST_URL || "https://aangan-mu.vercel.app",
   trustName: "Aangan",
   gaId: process.env.NEXT_PUBLIC_GA_ID || "",
   // TODO_REAL_DATA: registered company name, address and social profile URLs.
